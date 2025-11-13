@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="/logo-pisbung.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f59e0b">
+    <meta name="description" content="Pisang Kembung - Gorengan premium dengan cita rasa terbaik yang bikin nagih!">
+    
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Pisang Kembung">
+    <link rel="apple-touch-icon" href="/logo-pisbung.png">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Pisang Kembung - Gorengan Premium">
+    <meta property="og:description" content="Gorengan premium dengan cita rasa terbaik yang bikin nagih!">
+    <meta property="og:image" content="/logo-pisbung.png">
+    <meta property="og:url" content="https://pisangkembung.com">
+    <meta property="og:type" content="website">
+    
+    <title>Pisang Kembung - Gorengan Premium</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+    
+    <!-- PWA Registration -->
+    <script>
+      // Register Service Worker
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js')
+            .then((registration) => {
+              console.log('🎯 PWA Service Worker registered:', registration);
+            })
+            .catch((error) => {
+              console.log('❌ PWA Service Worker registration failed:', error);
+            });
+        });
+      }
+
+      // PWA Install Prompt
+      let deferredPrompt;
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        console.log('📱 PWA Install prompt available');
+        
+        // Show install button (optional)
+        showInstallPromotion();
+      });
+
+      function showInstallPromotion() {
+        // You can show a custom install button here
+        console.log('📲 Show PWA install promotion');
+      }
+
+      function installPWA() {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          deferredPrompt.userChoice.then((choiceResult) => {
+            if (choiceResult.outcome === 'accepted') {
+              console.log('✅ User accepted PWA install');
+            } else {
+              console.log('❌ User dismissed PWA install');
+            }
+            deferredPrompt = null;
+          });
+        }
+      }
+
+      // Add to global scope for manual install
+      window.installPWA = installPWA;
+    </script>
+  </body>
+</html>

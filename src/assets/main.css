@@ -1,0 +1,89 @@
+@import './base.css';
+
+#app {
+  /* HAPUS YANG LAMA */
+  /* max-width: 1280px; */
+  /* margin: 0 auto; */
+  /* padding: 2rem; */
+  
+  font-weight: normal;
+  width: 100%;
+  min-height: 100vh;
+}
+
+a,
+.green {
+  text-decoration: none;
+  color: hsla(160, 100%, 37%, 1);
+  transition: 0.4s;
+  padding: 3px;
+}
+
+@media (hover: hover) {
+  a:hover {
+    background-color: hsla(160, 100%, 37%, 0.2);
+  }
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* MOBILE FIRST (default) */
+body {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+#app {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* TABLET (768px+) */
+@media (min-width: 768px) {
+  body {
+    display: block; /* HAPUS flex yang bikin aneh */
+  }
+  
+  #app {
+    display: block; /* HAPUS grid yang bikin aneh */
+    padding: 0;
+  }
+}
+
+/* DESKTOP (1024px+) */
+@media (min-width: 1024px) {
+  body {
+    display: block;
+  }
+  
+  #app {
+    display: block;
+    padding: 0;
+  }
+}
+
+/* WIDESCREEN (1440px+) */
+@media (min-width: 1440px) {
+  body {
+    display: block;
+  }
+  
+  #app {
+    display: block;
+    padding: 0;
+  }
+}
+
+/* EXTRA WIDESCREEN (1920px+) */
+@media (min-width: 1920px) {
+  body {
+    display: block;
+  }
+  
+  #app {
+    display: block;
+    padding: 0;
+  }
+}
